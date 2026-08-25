@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lâu rồi mới gặp lại ❤️</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%}
+body{overflow:hidden;font-family:Arial,"Segoe UI",sans-serif;background:radial-gradient(circle at 10% 10%,#ffd9e6 0,transparent 28%),radial-gradient(circle at 90% 90%,#ffe1eb 0,transparent 30%),linear-gradient(135deg,#fff8fb,#ffeef4);color:#633b4c}
+.bg-heart{position:fixed;color:rgba(221,70,119,.12);font-size:30px;pointer-events:none;animation:up 12s linear infinite}
+.h1{left:8%;bottom:-50px;animation-delay:-2s}.h2{left:25%;bottom:-70px;font-size:45px;animation-delay:-7s}.h3{left:48%;bottom:-60px;animation-delay:-4s}.h4{left:72%;bottom:-70px;font-size:42px;animation-delay:-9s}.h5{left:90%;bottom:-60px;animation-delay:-5s}
+.screen{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px;z-index:2}.screen.active{display:flex;animation:show .55s ease}
+.card{width:440px;max-width:94vw;padding:42px 34px 38px;text-align:center;background:rgba(255,255,255,.91);border:1px solid rgba(255,255,255,.95);border-radius:30px;box-shadow:0 22px 65px rgba(170,70,105,.18)}
+.emoji{font-size:68px;line-height:1;margin-bottom:15px;animation:bob 2.5s ease-in-out infinite}.label{color:#c77a98;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:9px}
+h1{margin:0 0 18px;color:#632d45;font-family:Georgia,"Times New Roman",serif;font-size:40px;line-height:1.2}
+p{margin:0 0 29px;color:#755a68;font-size:18px;line-height:1.7}.buttons{display:flex;justify-content:center;gap:12px}
+button{border:0;border-radius:999px;padding:14px 27px;font-size:16px;font-weight:bold;cursor:pointer;font-family:inherit;transition:.2s}button:hover{transform:translateY(-3px) scale(1.04)}
+.yes{color:#fff;background:linear-gradient(135deg,#eb5b89,#d9346d);box-shadow:0 9px 25px rgba(217,52,109,.27)}
+.no{color:#865f70;background:#fff0f4;border:1px solid #f1d2de}
+.mini-hearts{font-size:25px;color:#df5b83;letter-spacing:6px;margin-top:5px}.end-card{padding-top:48px;padding-bottom:48px}
+@keyframes show{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes up{from{transform:translateY(0) rotate(0);opacity:0}15%{opacity:1}to{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+@media(max-width:500px){.card{padding:35px 22px}h1{font-size:30px}p{font-size:17px}.buttons{flex-direction:column}button{width:100%}}
+</style>
+</head>
+<body>
+<div class="bg-heart h1">♡</div><div class="bg-heart h2">♥</div><div class="bg-heart h3">♡</div><div class="bg-heart h4">♥</div><div class="bg-heart h5">♡</div>
+
+<div class="screen active" id="page1"><div class="card">
+<div class="emoji">👋</div><div class="label">một lời chào nhỏ...</div><h1>Xin chào ❤️</h1>
+<p>Lâu rồi mới gặp lại!<br>Cj vẫn khỏe chứ? 🥺</p><button class="yes" onclick="next('page2')">Hi ✨</button>
+</div></div>
+
+<div class="screen" id="page2"><div class="card">
+<div class="emoji">🥰</div><div class="label">hỏi thăm một chút nha</div><h1>Dạo này cj sao rồi?</h1>
+<p>Dạo này cuộc sống của cj thế nào rồi?<br>Có nhiều niềm vui không? 💕</p>
+<div class="buttons"><button class="yes" onclick="answerMood('Có ❤️')">Có ❤️</button><button class="no" onclick="answerMood('Không 🥺')">Không 🥺</button></div>
+</div></div>
+
+<div class="screen" id="pageHappy"><div class="card">
+<div class="emoji">🎉</div><div class="label">nghe vậy vui quá</div><h1>Waooo! ❤️</h1>
+<p>Chúc mừng cj nha! 🥰<br>Nghe vậy là vui rồi đó!</p><div class="mini-hearts">♡ ♥ ♡ ♥ ♡</div>
+<button class="yes" onclick="next('pageLove')">Tiếp tục ✨</button>
+</div></div>
+
+<div class="screen" id="pageSad"><div class="card">
+<div class="emoji">🥺</div><div class="label">ôm một cái nè...</div><h1>Buồn nhỉ :&lt;</h1>
+<p>Mong là thời gian tới<br>cj sẽ có thật nhiều niềm vui nhé. ❤️</p>
+<button class="yes" onclick="next('pageLove')">Tiếp tục ✨</button>
+</div></div>
+
+<div class="screen" id="pageLove"><div class="card">
+<div class="emoji">💗</div><div class="label">hỏi thêm một câu nha...</div><h1>Cj đã có ny<br>người thương chưa ạ?</h1>
+<p>Nếu có rồi thì chúc cj thật nhiều hạnh phúc nhé! 🥰</p>
+<div class="buttons"><button class="yes" onclick="answerLove('Có ❤️')">Có ❤️</button><button class="no" onclick="answerLove('Chưa 🥺')">Chưa 🥺</button></div>
+</div></div>
+
+<div class="screen" id="pageTaken"><div class="card end-card">
+<div class="emoji">💐</div><div class="label">một lời chúc dành cho cj</div><h1>Chúc cj hạnh phúc nhé! ❤️</h1>
+<p>Chúc cj và người thương<br>luôn vui vẻ, hạnh phúc<br>và có thật nhiều niềm vui! 🥰</p><div class="mini-hearts">💕 ❤️ 💕</div>
+</div></div>
+
+<div class="screen" id="pageSingle"><div class="card">
+<div class="emoji">👀</div><div class="label">vậy thì hỏi thêm chút nha...</div><h1>Vậy thì cj có thích ai không? 💕</h1>
+<p>Có người nào mà cj đang để ý<br>hoặc có cảm tình không? 👀</p>
+<div class="buttons"><button class="yes" onclick="answerCrush('Có ❤️')">Có ❤️</button><button class="no" onclick="answerCrush('Chưa 🥺')">Chưa 🥺</button></div>
+</div></div>
+
+<div class="screen" id="pageCrush"><div class="card end-card">
+<div class="emoji">✨</div><div class="label">một lời chúc nhỏ...</div><h1>Chúc cj thành công nhé! ❤️</h1>
+<p>Chúc cj sẽ tán được người đó thành công nha! 🥰<br>Mong mọi chuyện sẽ thật suôn sẻ và vui vẻ với cj.</p>
+<div class="mini-hearts">💕 💗 ❤️ 💗 💕</div>
+</div></div>
+
+<div class="screen" id="pageNoCrush"><div class="card">
+<div class="emoji">🥺</div><div class="label">hmm...</div><h1>Hmm... vậy thì...</h1>
+<p>Vậy thì chị cho em một cơ hội<br>được làm quen cj được không? ❤️</p>
+<div class="buttons"><button class="yes" onclick="answerFinal('Đồng ý ❤️')">Đồng ý ❤️</button><button class="no" onclick="answerFinal('Không')">Không</button></div>
+</div></div>
+
+<div class="screen" id="pageFinalYes"><div class="card end-card">
+<div class="emoji">🌷</div><div class="label">em muốn nói điều này...</div><h1>Em khác trước rồi ❤️</h1>
+<p>Em khác trước rồi, em không còn trẻ con như trước nữa đâu hẹ hẹ 😆<br><br>
+Em cũng sắp lên Hà Nội rồi, cũng không còn xa cj quá nữa đâu.<br><br>
+Nếu có cơ hội, em sẽ đến gặp cj và tỏ tình cj bằng một bó hoa do tự tay em làm. 💐❤️</p>
+<div class="mini-hearts">♡ ♥ ♡ ♥ ♡</div>
+</div></div>
+
+<div class="screen" id="pageFinalNo"><div class="card end-card">
+<div class="emoji">🌷</div><div class="label">cảm ơn cj</div><h1>Cảm ơn cj ❤️</h1>
+<p>Cảm ơn cj vì đã dành thời gian vô xem<br>em nói nhảm :D<br><br>
+Chúc cj luôn vui vẻ và thật nhiều hạnh phúc! 🌷</p>
+<div class="mini-hearts">♡ ♡ ♥ ♡ ♡</div>
+</div></div>
+
+<script>
+/*
+  DÁN URL GOOGLE APPS SCRIPT WEB APP VÀO ĐÂY SAU KHI CẤU HÌNH.
+  Ví dụ: https://script.google.com/macros/s/XXXXXXXX/exec
+*/
+const API_URL = "https://script.google.com/macros/s/AKfycbyNgFwHBBoNaLo-KN1gboBN3nFAUsITjoVFlrPE1BsI7S86Luwjq8-5QLGk7FnJ13Kpkg/exec";
+
+let answers = {
+    joy: "",
+    partner: "",
+    crush: "",
+    final: ""
+};
+
+function saveAnswer(key, value){
+    answers[key] = value;
+
+    if(!API_URL) return;
+
+    const payload = {
+        joy: answers.joy,
+        partner: answers.partner,
+        crush: answers.crush,
+        final: answers.final,
+        time: new Date().toISOString()
+    };
+
+    fetch(API_URL, {
+        method:"POST",
+        mode:"no-cors",
+        headers:{"Content-Type":"text/plain;charset=utf-8"},
+        body:JSON.stringify(payload)
+    }).catch(()=>{});
+}
+
+function next(id){
+    document.querySelectorAll(".screen").forEach(page=>page.classList.remove("active"));
+    const target=document.getElementById(id);
+    if(target) target.classList.add("active");
+}
+
+function answerMood(value){
+    saveAnswer("joy", value);
+    if(value === "Có ❤️"){ next("pageHappy"); hearts(); }
+    else next("pageSad");
+}
+
+function answerLove(value){
+    saveAnswer("partner", value);
+    if(value === "Có ❤️"){ next("pageTaken"); hearts(); }
+    else next("pageSingle");
+}
+
+function answerCrush(value){
+    saveAnswer("crush", value);
+    if(value === "Có ❤️"){ next("pageCrush"); hearts(); }
+    else next("pageNoCrush");
+}
+
+function answerFinal(value){
+    saveAnswer("final", value);
+    if(value === "Đồng ý ❤️"){ next("pageFinalYes"); hearts(); }
+    else next("pageFinalNo");
+}
+
+function hearts(){
+    const icons=["❤️","💕","💗","💖","✨"];
+    for(let i=0;i<28;i++){
+        const h=document.createElement("div");
+        h.textContent=icons[Math.floor(Math.random()*icons.length)];
+        h.style.position="fixed";
+        h.style.left=Math.random()*100+"vw";
+        h.style.bottom="-50px";
+        h.style.fontSize=(18+Math.random()*25)+"px";
+        h.style.zIndex="10";
+        h.style.pointerEvents="none";
+        const duration=3+Math.random()*4;
+        h.style.animation="heartFly "+duration+"s linear forwards";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),(duration+1)*1000);
+    }
+}
+const style=document.createElement("style");
+style.innerHTML="@keyframes heartFly{from{transform:translateY(0) rotate(0);opacity:1}to{transform:translateY(-115vh) rotate(360deg);opacity:0}}";
+document.head.appendChild(style);
+</script>
+</body>
+</html>
